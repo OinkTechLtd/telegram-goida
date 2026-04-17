@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telega.Goida — Telegram без ограничений в России</title>
+  <meta name="description" content="Telega.Goida — веб-версия Telegram с автоматическим прокси для России. MTProto, без VPN, стабильно.">
+  <link rel="icon" href="public/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing/landing.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__logo" href="#top">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#29A9EB"/><path d="M7 16.5l5.2 4.8 9.8-10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Telega.<b>Goida</b></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#features">Возможности</a>
+      <a href="#proxy">Прокси</a>
+      <a href="#faq">FAQ</a>
+      <a href="app/index.html" class="nav__cta">Открыть веб-версию →</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="#features">Возможности</a>
+    <a href="#proxy">Прокси</a>
+    <a href="#faq">FAQ</a>
+    <a href="app/index.html" class="nav__cta">Открыть веб-версию →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero__bg">
+    <div class="hero__blob hero__blob--1"></div>
+    <div class="hero__blob hero__blob--2"></div>
+    <div class="hero__blob hero__blob--3"></div>
+  </div>
+  <div class="hero__inner">
+    <div class="hero__content">
+      <div class="hero__badge">🚀 Новое</div>
+      <h1 class="hero__title">Telega.Goida —<br>Telegram <span>без ограничений</span></h1>
+      <p class="hero__sub">Веб-версия Telegram с встроенным MTProto-прокси.<br>Работает в России без VPN. Всегда стабильно.</p>
+      <div class="hero__btns">
+        <a href="app/index.html" class="btn btn--primary btn--lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Открыть мессенджер
+        </a>
+        <a href="#features" class="btn btn--ghost btn--lg">Узнать больше</a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><b>100%</b><span>открытый код</span></div>
+        <div class="hero__stat"><b>MTProto</b><span>протокол</span></div>
+        <div class="hero__stat"><b>0</b><span>VPN не нужен</span></div>
+      </div>
+    </div>
+    <div class="hero__phone">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:41</span>
+            <svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="2" width="3" height="8" rx="1" fill="white"/><rect x="4.5" y="1" width="3" height="9" rx="1" fill="white"/><rect x="9" y="0" width="3" height="10" rx="1" fill="white"/><rect x="13.5" y="0" width="2.5" height="10" rx="1" fill="rgba(255,255,255,0.3)"/></svg>
+          </div>
+          <div class="phone-topbar">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#29A9EB"/><path d="M7 16.5l5.2 4.8 9.8-10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="phone-topbar__text">
+              <strong>Telega.Goida</strong>
+              <span>11 248 участников</span>
+            </div>
+          </div>
+          <div class="phone-msgs">
+            <div class="msg msg--in">
+              <div class="msg__bubble">Привет! Телега работает? 🇷🇺</div>
+              <div class="msg__time">12:01</div>
+            </div>
+            <div class="msg msg--out">
+              <div class="msg__bubble">Да! Без VPN через встроенный прокси 🚀</div>
+              <div class="msg__time">12:02 ✓✓</div>
+            </div>
+            <div class="msg msg--in">
+              <div class="msg__bubble">Наконец-то! Как настроить?</div>
+              <div class="msg__time">12:02</div>
+            </div>
+            <div class="msg msg--out">
+              <div class="msg__bubble">Всё автоматически — просто открой сайт 😎</div>
+              <div class="msg__time">12:03 ✓✓</div>
+            </div>
+          </div>
+          <div class="phone-input">
+            <span>Сообщение...</span>
+            <button>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="#29A9EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22 11 13 2 9l20-7z" stroke="#29A9EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Всё, что нужно для общения</h2>
+      <p>Тот же Telegram, только работает там, где оригинал тормозит</p>
+    </div>
+    <div class="features__grid">
+      <div class="feat-card feat-card--accent">
+        <div class="feat-card__icon">🌐</div>
+        <h3>Автоматический прокси</h3>
+        <p>Встроенный пул MTProto-прокси выбирает лучший сервер автоматически. Больше не нужно искать рабочий адрес</p>
+        <span class="feat-card__tag">Главная фишка</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card__icon">💬</div>
+        <h3>Чаты и группы</h3>
+        <p>Все ваши диалоги, группы и каналы синхронизируются мгновенно через ваш аккаунт Telegram</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card__icon">🔒</div>
+        <h3>Сквозное шифрование</h3>
+        <p>Используем тот же MTProto протокол. Ваши сообщения защищены так же, как в оригинальном Telegram</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card__icon">📞</div>
+        <h3>Голосовые звонки</h3>
+        <p>Кристально чистые звонки даже при слабом сигнале. Маршрутизируются через прокси для обхода блокировок</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card__icon">📣</div>
+        <h3>Каналы и боты</h3>
+        <p>Все ваши любимые каналы, боты и суперчаты работают как обычно</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card__icon">⚡</div>
+        <h3>Открытый код</h3>
+        <p>Проект на GitHub. Форкайте, изучайте, вносите вклад. Никаких закрытых бэкдоров</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROXY BLOCK -->
+<section class="proxy-section" id="proxy">
+  <div class="container">
+    <div class="proxy-section__inner">
+      <div class="proxy-section__text">
+        <div class="section-badge">🛡️ Прокси</div>
+        <h2>Работает там, где Telegram замедлен</h2>
+        <p>Роскомнадзор замедляет Telegram в России. Мы решили эту проблему встроенным пулом MTProto-прокси серверов.</p>
+        <ul class="proxy-list">
+          <li><span class="proxy-list__check">✓</span> Автоматический выбор лучшего прокси</li>
+          <li><span class="proxy-list__check">✓</span> Пул из 20+ серверов по всему миру</li>
+          <li><span class="proxy-list__check">✓</span> Переключение при сбое за &lt;1 секунды</li>
+          <li><span class="proxy-list__check">✓</span> Нет замедления — полная скорость Telegram</li>
+          <li><span class="proxy-list__check">✓</span> Можно добавить свой прокси в настройках</li>
+        </ul>
+        <a href="app/index.html" class="btn btn--primary">Попробовать бесплатно →</a>
+      </div>
+      <div class="proxy-section__visual">
+        <div class="proxy-diagram">
+          <div class="proxy-node proxy-node--you">
+            <div class="proxy-node__icon">👤</div>
+            <span>Вы<br><small>Россия</small></span>
+          </div>
+          <div class="proxy-line proxy-line--blocked">
+            <div class="proxy-line__label">⛔ Замедлено РКН</div>
+          </div>
+          <div class="proxy-node proxy-node--proxy">
+            <div class="proxy-node__icon">🔄</div>
+            <span>Goida<br><small>Прокси</small></span>
+          </div>
+          <div class="proxy-line proxy-line--ok">
+            <div class="proxy-line__label">✅ MTProto</div>
+          </div>
+          <div class="proxy-node proxy-node--tg">
+            <div class="proxy-node__icon">✈️</div>
+            <span>Telegram<br><small>Сервер</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="howto" id="howto">
+  <div class="container">
+    <div class="section-head">
+      <h2>Как начать за 30 секунд</h2>
+    </div>
+    <div class="howto__steps">
+      <div class="step">
+        <div class="step__num">01</div>
+        <h3>Откройте сайт</h3>
+        <p>Перейдите на <strong>telega-goida.ru</strong> в любом браузере. Ничего не устанавливайте.</p>
+      </div>
+      <div class="step__arrow">→</div>
+      <div class="step">
+        <div class="step__num">02</div>
+        <h3>Войдите по номеру</h3>
+        <p>Введите свой номер телефона, получите код в Telegram и войдите в аккаунт.</p>
+      </div>
+      <div class="step__arrow">→</div>
+      <div class="step">
+        <div class="step__num">03</div>
+        <h3>Общайтесь!</h3>
+        <p>Все чаты загрузятся автоматически. Прокси включён по умолчанию.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq__list">
+      <details class="faq__item" open>
+        <summary>Это безопасно? Мои данные не украдут?</summary>
+        <p>Да, безопасно. Telega.Goida построена на открытом коде Telegram (TDLib). Весь код открыт на GitHub. Мы не храним сообщения — они хранятся на серверах Telegram. Прокси используется только для маршрутизации зашифрованного трафика MTProto.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Нужен ли VPN?</summary>
+        <p>Нет! В этом и смысл. Встроенный прокси автоматически обходит замедление Роскомнадзора. VPN не нужен совсем.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Это отдельный аккаунт или мой обычный Telegram?</summary>
+        <p>Ваш обычный аккаунт Telegram. Вы входите по номеру телефона — все ваши чаты, контакты и каналы синхронизируются автоматически.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Почему не просто использовать официальный Telegram Web?</summary>
+        <p>Официальный Telegram Web не имеет встроенного прокси и тормозит в России из-за замедления РКН. Telega.Goida решает именно эту проблему автоматически.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Можно ли добавить свой прокси?</summary>
+        <p>Да! В настройках приложения есть раздел "Прокси" где можно добавить собственный MTProto или SOCKS5 прокси сервер.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Проект с открытым кодом?</summary>
+        <p>Да, Telega.Goida полностью open-source. Код доступен на GitHub под лицензией GPL-3.0.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Готовы попробовать?</h2>
+      <p>Откройте Telega.Goida прямо сейчас — без регистрации, без установки</p>
+      <a href="app/index.html" class="btn btn--primary btn--lg btn--white">
+        Открыть Telega.Goida →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#29A9EB"/><path d="M7 16.5l5.2 4.8 9.8-10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Telega.<b>Goida</b></span>
+      </div>
+      <div class="footer__links">
+        <a href="https://github.com/telega-goida/app" target="_blank">GitHub</a>
+        <a href="#faq">FAQ</a>
+        <a href="app/index.html">Веб-версия</a>
+      </div>
+      <p class="footer__copy">© 2024 Telega.Goida — Open Source проект на базе Telegram API.<br>Не аффилирован с Telegram Messenger LLP.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="landing/landing.js"></script>
+</body>
+</html>

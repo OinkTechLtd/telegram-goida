@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telega.Goida — Мессенджер</title>
+  <link rel="icon" href="../public/icons/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="26" fill="#29A9EB"/><path d="M13 27l9 8 16-17" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>Telega.<b>Goida</b></h1>
+      <p>Войдите в аккаунт Telegram</p>
+    </div>
+    <div id="loginStep1" class="login-step">
+      <label>Номер телефона</label>
+      <div class="phone-input-wrap">
+        <span class="phone-flag">🇷🇺 +7</span>
+        <input type="tel" id="phoneInput" placeholder="999 123 45 67" maxlength="12" />
+      </div>
+      <div class="proxy-notice">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#29A9EB" stroke-width="2"/><path d="M12 16v-4M12 8h.01" stroke="#29A9EB" stroke-width="2" stroke-linecap="round"/></svg>
+        Автоматический MTProto-прокси активен
+      </div>
+      <button class="btn-login" id="sendCodeBtn" onclick="showCodeStep()">Далее →</button>
+    </div>
+    <div id="loginStep2" class="login-step" style="display:none;">
+      <label>Код из Telegram</label>
+      <div class="code-inputs" id="codeInputs">
+        <input type="number" maxlength="1" class="code-digit" oninput="digitInput(this,0)"/>
+        <input type="number" maxlength="1" class="code-digit" oninput="digitInput(this,1)"/>
+        <input type="number" maxlength="1" class="code-digit" oninput="digitInput(this,2)"/>
+        <input type="number" maxlength="1" class="code-digit" oninput="digitInput(this,3)"/>
+        <input type="number" maxlength="1" class="code-digit" oninput="digitInput(this,4)"/>
+      </div>
+      <p style="color:#8b9299;font-size:0.85rem;text-align:center;margin-bottom:16px;">Мы отправили код на <span id="phoneShow"></span></p>
+      <button class="btn-login" onclick="enterApp()">Войти</button>
+      <button class="btn-back" onclick="backToPhone()">← Назад</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__top">
+      <div class="sidebar__logo">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#29A9EB"/><path d="M7 16.5l5.2 4.8 9.8-10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Telega.<b>Goida</b></span>
+      </div>
+      <button class="sidebar__menu-btn" id="sidebarMenuBtn" onclick="toggleSideMenu()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="sidebar__search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="Поиск" id="searchInput" oninput="filterChats(this.value)"/>
+    </div>
+    <div class="sidebar__folders">
+      <button class="folder-btn active" onclick="setFolder('all',this)">Все</button>
+      <button class="folder-btn" onclick="setFolder('personal',this)">Личные</button>
+      <button class="folder-btn" onclick="setFolder('groups',this)">Группы</button>
+      <button class="folder-btn" onclick="setFolder('channels',this)">Каналы</button>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+    <div class="sidebar__bottom">
+      <div class="proxy-status" id="proxyStatus">
+        <span class="proxy-dot"></span>
+        <span id="proxyLabel">Прокси активен</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SIDE MENU OVERLAY -->
+  <div class="side-menu" id="sideMenu">
+    <div class="side-menu__header">
+      <div class="side-menu__avatar" id="menuAvatar">А</div>
+      <div>
+        <div class="side-menu__name" id="menuName">Пользователь</div>
+        <div class="side-menu__phone" id="menuPhone">+7 999 000 00 00</div>
+      </div>
+    </div>
+    <ul class="side-menu__list">
+      <li onclick="showSection('newGroup')"><span>👥</span> Новая группа</li>
+      <li onclick="showSection('saved')"><span>🔖</span> Сохранённые</li>
+      <li onclick="showSection('settings')"><span>⚙️</span> Настройки</li>
+      <li onclick="showSection('proxy-settings')"><span>🌐</span> Настройки прокси</li>
+      <li onclick="showSection('night')"><span>🌙</span> Ночной режим</li>
+      <li onclick="logout()" style="color:#ff453a"><span>🚪</span> Выйти</li>
+    </ul>
+  </div>
+  <div class="side-menu-overlay" id="sideMenuOverlay" onclick="toggleSideMenu()"></div>
+
+  <!-- CHAT AREA -->
+  <main class="chat-area" id="chatArea">
+    <div class="chat-placeholder" id="chatPlaceholder">
+      <div>
+        <svg width="72" height="72" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="rgba(41,169,235,0.15)"/><path d="M7 16.5l5.2 4.8 9.8-10" stroke="#29A9EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Выберите чат</h3>
+        <p>Нажмите на любой диалог слева, чтобы начать общение</p>
+      </div>
+    </div>
+
+    <div class="chat-view" id="chatView" style="display:none;">
+      <!-- Chat Top Bar -->
+      <div class="chat-topbar">
+        <button class="chat-back-btn" onclick="closeChat()">←</button>
+        <div class="chat-topbar__avatar" id="chatAvatar"></div>
+        <div class="chat-topbar__info">
+          <div class="chat-topbar__name" id="chatName"></div>
+          <div class="chat-topbar__status" id="chatStatus"></div>
+        </div>
+        <div class="chat-topbar__actions">
+          <button title="Поиск в чате">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button title="Позвонить" onclick="startCall()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 11.6a19.79 19.79 0 01-3.07-8.67A2 2 0 012.31 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button title="Ещё">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-container" id="messagesContainer"></div>
+
+      <!-- Input -->
+      <div class="message-input-area">
+        <button class="input-btn" title="Прикрепить файл">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <input
+          type="text" id="msgInput"
+          placeholder="Написать сообщение..."
+          onkeydown="if(event.key==='Enter') sendMsg()"
+        />
+        <button class="input-btn" title="Эмодзи">😊</button>
+        <button class="send-btn" onclick="sendMsg()" id="sendBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22 11 13 2 9l20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div class="settings-panel" id="settingsPanel" style="display:none;">
+      <div class="settings-header">
+        <button onclick="closeSettings()">←</button>
+        <h2 id="settingsTitle">Настройки</h2>
+      </div>
+      <div class="settings-content" id="settingsContent"></div>
+    </div>
+
+  </main>
+
+  <!-- CALL OVERLAY -->
+  <div class="call-overlay" id="callOverlay" style="display:none;">
+    <div class="call-box">
+      <div class="call-avatar" id="callAvatar"></div>
+      <div class="call-name" id="callName"></div>
+      <div class="call-status" id="callStatus">Соединение...</div>
+      <div class="call-timer" id="callTimer" style="display:none;">00:00</div>
+      <div class="call-actions">
+        <button class="call-btn call-btn--mute" onclick="toggleMute()" title="Микрофон">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke="currentColor" stroke-width="2"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="call-btn call-btn--end" onclick="endCall()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 11.6a19.79 19.79 0 01-3.07-8.67A2 2 0 012.31 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(135 12 12)"/></svg>
+        </button>
+        <button class="call-btn call-btn--speaker" onclick="toggleSpeaker()" title="Динамик">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
